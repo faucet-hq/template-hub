@@ -1,9 +1,9 @@
 {
-  "commit": "343690753131fbe9e3be0585c0c080f22a2c5959",
+  "commit": "e4b4d3b818a66f8b9ebabbb88030814686fa1a1d",
   "generated_by": "scripts/index.py",
   "matrix": [
     {
-      "command": "faucet run --source faucet-hq/example-csv --sink faucet-hq/bigquery \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/example-csv --sink faucet-hq/bigquery \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/example-csv --sink faucet-hq/postgres \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/example-csv --sink faucet-hq/postgres \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/example-rest-api --sink faucet-hq/bigquery \\\n  --param api_token=\"$API_TOKEN\" \\\n  --param base_url=<base_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/example-rest-api --sink faucet-hq/bigquery \\\n  --param api_token \\\n  --param base_url=<base_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/example-rest-api --sink faucet-hq/jsonl \\\n  --param api_token=\"$API_TOKEN\" \\\n  --param base_url=<base_url>",
+      "command": "faucet run --source faucet-hq/example-rest-api --sink faucet-hq/jsonl \\\n  --param api_token \\\n  --param base_url=<base_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/example-rest-api --sink faucet-hq/postgres \\\n  --param api_token=\"$API_TOKEN\" \\\n  --param base_url=<base_url> \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/example-rest-api --sink faucet-hq/postgres \\\n  --param api_token \\\n  --param base_url=<base_url> \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/example-rest-api --sink faucet-hq/sqlite \\\n  --param api_token=\"$API_TOKEN\" \\\n  --param base_url=<base_url>",
+      "command": "faucet run --source faucet-hq/example-rest-api --sink faucet-hq/sqlite \\\n  --param api_token \\\n  --param base_url=<base_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -155,7 +155,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/github --sink faucet-hq/bigquery \\\n  --param github_owner=<github_owner> \\\n  --param github_repo=<github_repo> \\\n  --param github_token=\"$GITHUB_TOKEN\" \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/github --sink faucet-hq/bigquery \\\n  --param github_owner=<github_owner> \\\n  --param github_repo=<github_repo> \\\n  --param github_token \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -204,7 +204,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/github --sink faucet-hq/jsonl \\\n  --param github_owner=<github_owner> \\\n  --param github_repo=<github_repo> \\\n  --param github_token=\"$GITHUB_TOKEN\"",
+      "command": "faucet run --source faucet-hq/github --sink faucet-hq/jsonl \\\n  --param github_owner=<github_owner> \\\n  --param github_repo=<github_repo> \\\n  --param github_token",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/github --sink faucet-hq/postgres \\\n  --param github_owner=<github_owner> \\\n  --param github_repo=<github_repo> \\\n  --param github_token=\"$GITHUB_TOKEN\" \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/github --sink faucet-hq/postgres \\\n  --param github_owner=<github_owner> \\\n  --param github_repo=<github_repo> \\\n  --param github_token \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -302,7 +302,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/github --sink faucet-hq/sqlite \\\n  --param github_owner=<github_owner> \\\n  --param github_repo=<github_repo> \\\n  --param github_token=\"$GITHUB_TOKEN\"",
+      "command": "faucet run --source faucet-hq/github --sink faucet-hq/sqlite \\\n  --param github_owner=<github_owner> \\\n  --param github_repo=<github_repo> \\\n  --param github_token",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -351,7 +351,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/google-ads --sink faucet-hq/bigquery \\\n  --param google_ads_customer_id=<google_ads_customer_id> \\\n  --param google_ads_developer_token=\"$GOOGLE_ADS_DEVELOPER_TOKEN\" \\\n  --param google_ads_login_customer_id=<google_ads_login_customer_id> \\\n  --param google_client_id=\"$GOOGLE_CLIENT_ID\" \\\n  --param google_client_secret=\"$GOOGLE_CLIENT_SECRET\" \\\n  --param google_refresh_token=\"$GOOGLE_REFRESH_TOKEN\" \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/google-ads --sink faucet-hq/bigquery \\\n  --param google_ads_customer_id=<google_ads_customer_id> \\\n  --param google_ads_developer_token \\\n  --param google_ads_login_customer_id=<google_ads_login_customer_id> \\\n  --param google_client_id \\\n  --param google_client_secret \\\n  --param google_refresh_token \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -410,7 +410,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/google-ads --sink faucet-hq/jsonl \\\n  --param google_ads_customer_id=<google_ads_customer_id> \\\n  --param google_ads_developer_token=\"$GOOGLE_ADS_DEVELOPER_TOKEN\" \\\n  --param google_ads_login_customer_id=<google_ads_login_customer_id> \\\n  --param google_client_id=\"$GOOGLE_CLIENT_ID\" \\\n  --param google_client_secret=\"$GOOGLE_CLIENT_SECRET\" \\\n  --param google_refresh_token=\"$GOOGLE_REFRESH_TOKEN\"",
+      "command": "faucet run --source faucet-hq/google-ads --sink faucet-hq/jsonl \\\n  --param google_ads_customer_id=<google_ads_customer_id> \\\n  --param google_ads_developer_token \\\n  --param google_ads_login_customer_id=<google_ads_login_customer_id> \\\n  --param google_client_id \\\n  --param google_client_secret \\\n  --param google_refresh_token",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -469,7 +469,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/google-ads --sink faucet-hq/postgres \\\n  --param google_ads_customer_id=<google_ads_customer_id> \\\n  --param google_ads_developer_token=\"$GOOGLE_ADS_DEVELOPER_TOKEN\" \\\n  --param google_ads_login_customer_id=<google_ads_login_customer_id> \\\n  --param google_client_id=\"$GOOGLE_CLIENT_ID\" \\\n  --param google_client_secret=\"$GOOGLE_CLIENT_SECRET\" \\\n  --param google_refresh_token=\"$GOOGLE_REFRESH_TOKEN\" \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/google-ads --sink faucet-hq/postgres \\\n  --param google_ads_customer_id=<google_ads_customer_id> \\\n  --param google_ads_developer_token \\\n  --param google_ads_login_customer_id=<google_ads_login_customer_id> \\\n  --param google_client_id \\\n  --param google_client_secret \\\n  --param google_refresh_token \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -528,7 +528,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/google-ads --sink faucet-hq/sqlite \\\n  --param google_ads_customer_id=<google_ads_customer_id> \\\n  --param google_ads_developer_token=\"$GOOGLE_ADS_DEVELOPER_TOKEN\" \\\n  --param google_ads_login_customer_id=<google_ads_login_customer_id> \\\n  --param google_client_id=\"$GOOGLE_CLIENT_ID\" \\\n  --param google_client_secret=\"$GOOGLE_CLIENT_SECRET\" \\\n  --param google_refresh_token=\"$GOOGLE_REFRESH_TOKEN\"",
+      "command": "faucet run --source faucet-hq/google-ads --sink faucet-hq/sqlite \\\n  --param google_ads_customer_id=<google_ads_customer_id> \\\n  --param google_ads_developer_token \\\n  --param google_ads_login_customer_id=<google_ads_login_customer_id> \\\n  --param google_client_id \\\n  --param google_client_secret \\\n  --param google_refresh_token",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -587,7 +587,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/google-analytics-4 --sink faucet-hq/bigquery \\\n  --param ga4_property_id=<ga4_property_id> \\\n  --param google_sa_key=\"$GOOGLE_SA_KEY\" \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/google-analytics-4 --sink faucet-hq/bigquery \\\n  --param ga4_property_id=<ga4_property_id> \\\n  --param google_sa_key \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -631,7 +631,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/google-analytics-4 --sink faucet-hq/jsonl \\\n  --param ga4_property_id=<ga4_property_id> \\\n  --param google_sa_key=\"$GOOGLE_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/google-analytics-4 --sink faucet-hq/jsonl \\\n  --param ga4_property_id=<ga4_property_id> \\\n  --param google_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -675,7 +675,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/google-analytics-4 --sink faucet-hq/postgres \\\n  --param ga4_property_id=<ga4_property_id> \\\n  --param google_sa_key=\"$GOOGLE_SA_KEY\" \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/google-analytics-4 --sink faucet-hq/postgres \\\n  --param ga4_property_id=<ga4_property_id> \\\n  --param google_sa_key \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -719,7 +719,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/google-analytics-4 --sink faucet-hq/sqlite \\\n  --param ga4_property_id=<ga4_property_id> \\\n  --param google_sa_key=\"$GOOGLE_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/google-analytics-4 --sink faucet-hq/sqlite \\\n  --param ga4_property_id=<ga4_property_id> \\\n  --param google_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -763,7 +763,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/hubspot --sink faucet-hq/bigquery \\\n  --param hubspot_access_token=\"$HUBSPOT_ACCESS_TOKEN\" \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/hubspot --sink faucet-hq/bigquery \\\n  --param hubspot_access_token \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -827,7 +827,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/hubspot --sink faucet-hq/jsonl \\\n  --param hubspot_access_token=\"$HUBSPOT_ACCESS_TOKEN\"",
+      "command": "faucet run --source faucet-hq/hubspot --sink faucet-hq/jsonl \\\n  --param hubspot_access_token",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -891,7 +891,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/hubspot --sink faucet-hq/postgres \\\n  --param hubspot_access_token=\"$HUBSPOT_ACCESS_TOKEN\" \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/hubspot --sink faucet-hq/postgres \\\n  --param hubspot_access_token \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -955,7 +955,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/hubspot --sink faucet-hq/sqlite \\\n  --param hubspot_access_token=\"$HUBSPOT_ACCESS_TOKEN\"",
+      "command": "faucet run --source faucet-hq/hubspot --sink faucet-hq/sqlite \\\n  --param hubspot_access_token",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -1019,7 +1019,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/jira --sink faucet-hq/bigquery \\\n  --param jira_api_token=\"$JIRA_API_TOKEN\" \\\n  --param jira_email=<jira_email> \\\n  --param jira_url=<jira_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/jira --sink faucet-hq/bigquery \\\n  --param jira_api_token \\\n  --param jira_email=<jira_email> \\\n  --param jira_url=<jira_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -1068,7 +1068,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/jira --sink faucet-hq/jsonl \\\n  --param jira_api_token=\"$JIRA_API_TOKEN\" \\\n  --param jira_email=<jira_email> \\\n  --param jira_url=<jira_url>",
+      "command": "faucet run --source faucet-hq/jira --sink faucet-hq/jsonl \\\n  --param jira_api_token \\\n  --param jira_email=<jira_email> \\\n  --param jira_url=<jira_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -1117,7 +1117,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/jira --sink faucet-hq/postgres \\\n  --param jira_api_token=\"$JIRA_API_TOKEN\" \\\n  --param jira_email=<jira_email> \\\n  --param jira_url=<jira_url> \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/jira --sink faucet-hq/postgres \\\n  --param jira_api_token \\\n  --param jira_email=<jira_email> \\\n  --param jira_url=<jira_url> \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -1166,7 +1166,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/jira --sink faucet-hq/sqlite \\\n  --param jira_api_token=\"$JIRA_API_TOKEN\" \\\n  --param jira_email=<jira_email> \\\n  --param jira_url=<jira_url>",
+      "command": "faucet run --source faucet-hq/jira --sink faucet-hq/sqlite \\\n  --param jira_api_token \\\n  --param jira_email=<jira_email> \\\n  --param jira_url=<jira_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -1215,7 +1215,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/meta-ads --sink faucet-hq/bigquery \\\n  --param meta_access_token=\"$META_ACCESS_TOKEN\" \\\n  --param meta_ad_account_id=<meta_ad_account_id> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/meta-ads --sink faucet-hq/bigquery \\\n  --param meta_access_token \\\n  --param meta_ad_account_id=<meta_ad_account_id> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -1274,7 +1274,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/meta-ads --sink faucet-hq/jsonl \\\n  --param meta_access_token=\"$META_ACCESS_TOKEN\" \\\n  --param meta_ad_account_id=<meta_ad_account_id>",
+      "command": "faucet run --source faucet-hq/meta-ads --sink faucet-hq/jsonl \\\n  --param meta_access_token \\\n  --param meta_ad_account_id=<meta_ad_account_id>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -1333,7 +1333,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/meta-ads --sink faucet-hq/postgres \\\n  --param meta_access_token=\"$META_ACCESS_TOKEN\" \\\n  --param meta_ad_account_id=<meta_ad_account_id> \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/meta-ads --sink faucet-hq/postgres \\\n  --param meta_access_token \\\n  --param meta_ad_account_id=<meta_ad_account_id> \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -1392,7 +1392,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/meta-ads --sink faucet-hq/sqlite \\\n  --param meta_access_token=\"$META_ACCESS_TOKEN\" \\\n  --param meta_ad_account_id=<meta_ad_account_id>",
+      "command": "faucet run --source faucet-hq/meta-ads --sink faucet-hq/sqlite \\\n  --param meta_access_token \\\n  --param meta_ad_account_id=<meta_ad_account_id>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -1451,7 +1451,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/salesforce --sink faucet-hq/bigquery \\\n  --param salesforce_client_id=<salesforce_client_id> \\\n  --param salesforce_client_secret=\"$SALESFORCE_CLIENT_SECRET\" \\\n  --param salesforce_url=<salesforce_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/salesforce --sink faucet-hq/bigquery \\\n  --param salesforce_client_id=<salesforce_client_id> \\\n  --param salesforce_client_secret \\\n  --param salesforce_url=<salesforce_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -1515,7 +1515,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/salesforce --sink faucet-hq/jsonl \\\n  --param salesforce_client_id=<salesforce_client_id> \\\n  --param salesforce_client_secret=\"$SALESFORCE_CLIENT_SECRET\" \\\n  --param salesforce_url=<salesforce_url>",
+      "command": "faucet run --source faucet-hq/salesforce --sink faucet-hq/jsonl \\\n  --param salesforce_client_id=<salesforce_client_id> \\\n  --param salesforce_client_secret \\\n  --param salesforce_url=<salesforce_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -1579,7 +1579,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/salesforce --sink faucet-hq/postgres \\\n  --param salesforce_client_id=<salesforce_client_id> \\\n  --param salesforce_client_secret=\"$SALESFORCE_CLIENT_SECRET\" \\\n  --param salesforce_url=<salesforce_url> \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/salesforce --sink faucet-hq/postgres \\\n  --param salesforce_client_id=<salesforce_client_id> \\\n  --param salesforce_client_secret \\\n  --param salesforce_url=<salesforce_url> \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -1643,7 +1643,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/salesforce --sink faucet-hq/sqlite \\\n  --param salesforce_client_id=<salesforce_client_id> \\\n  --param salesforce_client_secret=\"$SALESFORCE_CLIENT_SECRET\" \\\n  --param salesforce_url=<salesforce_url>",
+      "command": "faucet run --source faucet-hq/salesforce --sink faucet-hq/sqlite \\\n  --param salesforce_client_id=<salesforce_client_id> \\\n  --param salesforce_client_secret \\\n  --param salesforce_url=<salesforce_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -1707,7 +1707,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/shopify --sink faucet-hq/bigquery \\\n  --param shopify_client_id=\"$SHOPIFY_CLIENT_ID\" \\\n  --param shopify_client_secret=\"$SHOPIFY_CLIENT_SECRET\" \\\n  --param shopify_shop_url=<shopify_shop_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/shopify --sink faucet-hq/bigquery \\\n  --param shopify_client_id \\\n  --param shopify_client_secret \\\n  --param shopify_shop_url=<shopify_shop_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -1751,7 +1751,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/shopify --sink faucet-hq/jsonl \\\n  --param shopify_client_id=\"$SHOPIFY_CLIENT_ID\" \\\n  --param shopify_client_secret=\"$SHOPIFY_CLIENT_SECRET\" \\\n  --param shopify_shop_url=<shopify_shop_url>",
+      "command": "faucet run --source faucet-hq/shopify --sink faucet-hq/jsonl \\\n  --param shopify_client_id \\\n  --param shopify_client_secret \\\n  --param shopify_shop_url=<shopify_shop_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -1795,7 +1795,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/shopify --sink faucet-hq/postgres \\\n  --param shopify_client_id=\"$SHOPIFY_CLIENT_ID\" \\\n  --param shopify_client_secret=\"$SHOPIFY_CLIENT_SECRET\" \\\n  --param shopify_shop_url=<shopify_shop_url> \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/shopify --sink faucet-hq/postgres \\\n  --param shopify_client_id \\\n  --param shopify_client_secret \\\n  --param shopify_shop_url=<shopify_shop_url> \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -1839,7 +1839,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/shopify --sink faucet-hq/sqlite \\\n  --param shopify_client_id=\"$SHOPIFY_CLIENT_ID\" \\\n  --param shopify_client_secret=\"$SHOPIFY_CLIENT_SECRET\" \\\n  --param shopify_shop_url=<shopify_shop_url>",
+      "command": "faucet run --source faucet-hq/shopify --sink faucet-hq/sqlite \\\n  --param shopify_client_id \\\n  --param shopify_client_secret \\\n  --param shopify_shop_url=<shopify_shop_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -1883,7 +1883,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/stripe --sink faucet-hq/bigquery \\\n  --param stripe_api_key=\"$STRIPE_API_KEY\" \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/stripe --sink faucet-hq/bigquery \\\n  --param stripe_api_key \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -1952,7 +1952,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/stripe --sink faucet-hq/jsonl \\\n  --param stripe_api_key=\"$STRIPE_API_KEY\"",
+      "command": "faucet run --source faucet-hq/stripe --sink faucet-hq/jsonl \\\n  --param stripe_api_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -2021,7 +2021,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/stripe --sink faucet-hq/postgres \\\n  --param stripe_api_key=\"$STRIPE_API_KEY\" \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/stripe --sink faucet-hq/postgres \\\n  --param stripe_api_key \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -2090,7 +2090,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/stripe --sink faucet-hq/sqlite \\\n  --param stripe_api_key=\"$STRIPE_API_KEY\"",
+      "command": "faucet run --source faucet-hq/stripe --sink faucet-hq/sqlite \\\n  --param stripe_api_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -2159,7 +2159,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/zendesk --sink faucet-hq/bigquery \\\n  --param zendesk_api_token=\"$ZENDESK_API_TOKEN\" \\\n  --param zendesk_email=<zendesk_email> \\\n  --param zendesk_url=<zendesk_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key=\"$BQ_SA_KEY\"",
+      "command": "faucet run --source faucet-hq/zendesk --sink faucet-hq/bigquery \\\n  --param zendesk_api_token \\\n  --param zendesk_email=<zendesk_email> \\\n  --param zendesk_url=<zendesk_url> \\\n  --param bq_project=<bq_project> \\\n  --param bq_sa_key",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/bigquery",
@@ -2203,7 +2203,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/zendesk --sink faucet-hq/jsonl \\\n  --param zendesk_api_token=\"$ZENDESK_API_TOKEN\" \\\n  --param zendesk_email=<zendesk_email> \\\n  --param zendesk_url=<zendesk_url>",
+      "command": "faucet run --source faucet-hq/zendesk --sink faucet-hq/jsonl \\\n  --param zendesk_api_token \\\n  --param zendesk_email=<zendesk_email> \\\n  --param zendesk_url=<zendesk_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/jsonl",
@@ -2247,7 +2247,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/zendesk --sink faucet-hq/postgres \\\n  --param zendesk_api_token=\"$ZENDESK_API_TOKEN\" \\\n  --param zendesk_email=<zendesk_email> \\\n  --param zendesk_url=<zendesk_url> \\\n  --param pg_url=\"$PG_URL\"",
+      "command": "faucet run --source faucet-hq/zendesk --sink faucet-hq/postgres \\\n  --param zendesk_api_token \\\n  --param zendesk_email=<zendesk_email> \\\n  --param zendesk_url=<zendesk_url> \\\n  --param pg_url",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/postgres",
@@ -2291,7 +2291,7 @@
       ]
     },
     {
-      "command": "faucet run --source faucet-hq/zendesk --sink faucet-hq/sqlite \\\n  --param zendesk_api_token=\"$ZENDESK_API_TOKEN\" \\\n  --param zendesk_email=<zendesk_email> \\\n  --param zendesk_url=<zendesk_url>",
+      "command": "faucet run --source faucet-hq/zendesk --sink faucet-hq/sqlite \\\n  --param zendesk_api_token \\\n  --param zendesk_email=<zendesk_email> \\\n  --param zendesk_url=<zendesk_url>",
       "compatible": true,
       "incompatible": [],
       "sink": "faucet-hq/sqlite",
@@ -2378,6 +2378,7 @@
       "sink_type": "bigquery",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "tags": [
         "warehouse",
         "gcp"
@@ -2435,6 +2436,7 @@
       "sink_type": "jsonl",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "tags": [
         "file",
         "local"
@@ -2497,6 +2499,7 @@
       "sink_type": "postgres",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "tags": [
         "database"
       ],
@@ -2553,6 +2556,7 @@
       "sink_type": "sqlite",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "tags": [
         "database",
         "local"
@@ -2612,6 +2616,7 @@
       "source_type": "csv",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -2696,6 +2701,7 @@
       "source_type": "rest",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -2804,6 +2810,7 @@
       "source_type": "rest",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -2928,10 +2935,11 @@
       "has_tests": false,
       "id": "faucet-hq/google-ads",
       "live_versions": [
-        1
+        1,
+        2
       ],
       "name": "google-ads",
-      "newest": 1,
+      "newest": 2,
       "official": true,
       "owner": "faucet-hq",
       "params": [
@@ -2953,7 +2961,7 @@
         },
         {
           "default": "DURING LAST_30_DAYS",
-          "description": "GAQL condition on segments.date for the performance streams — a rolling window (`DURING LAST_30_DAYS`) or a backfill range (`BETWEEN '2025-01-01' AND '2025-12-31'`)",
+          "description": "Predefined GAQL DURING window on segments.date for the performance streams (e.g. `DURING LAST_30_DAYS`); for custom BETWEEN backfills, compose the config and edit the query",
           "name": "google_ads_date_filter",
           "required": false,
           "secret": false,
@@ -3009,8 +3017,9 @@
         }
       ],
       "source_type": "rest",
-      "stable": 1,
+      "stable": 2,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -3157,10 +3166,10 @@
           "account_age_days": 129,
           "templates": 16
         },
-        "stable_since": "2026-09-28",
+        "stable_since": "2026-12-11",
         "star_url": "https://github.com/faucet-hq/template-hub/discussions/13",
         "stars": 0,
-        "updated": "2026-09-28"
+        "updated": "2026-12-11"
       },
       "versions": [
         {
@@ -3168,6 +3177,12 @@
           "date": "2026-09-28T20:57:45+05:30",
           "pr": 11,
           "version": 1
+        },
+        {
+          "commit": "e4b4d3b818a66f8b9ebabbb88030814686fa1a1d",
+          "date": "2026-12-11T18:25:45+05:30",
+          "pr": null,
+          "version": 2
         }
       ]
     },
@@ -3254,6 +3269,7 @@
       "source_type": "rest",
       "stable": 2,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -3437,6 +3453,7 @@
       "source_type": "rest",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -3629,6 +3646,7 @@
       "source_type": "rest",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -3796,6 +3814,7 @@
       "source_type": "rest",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -3996,6 +4015,7 @@
       "source_type": "rest",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -4196,6 +4216,7 @@
       "source_type": "graphql",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -4351,6 +4372,7 @@
       "source_type": "rest",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
@@ -4562,6 +4584,7 @@
       "source_type": "rest",
       "stable": 1,
       "stable_has_tests": false,
+      "stable_test_status": "no_tests",
       "streams": [
         {
           "description": null,
