@@ -18,7 +18,20 @@ params:
   google_ads_date_filter:
     type: string
     default: "DURING LAST_30_DAYS"
-    description: "GAQL condition on segments.date for the performance streams — a rolling window (`DURING LAST_30_DAYS`) or a backfill range (`BETWEEN '2025-01-01' AND '2025-12-31'`)"
+    values:
+      - "DURING TODAY"
+      - "DURING YESTERDAY"
+      - "DURING LAST_7_DAYS"
+      - "DURING LAST_14_DAYS"
+      - "DURING LAST_30_DAYS"
+      - "DURING LAST_BUSINESS_WEEK"
+      - "DURING THIS_MONTH"
+      - "DURING LAST_MONTH"
+      - "DURING THIS_WEEK_SUN_TODAY"
+      - "DURING THIS_WEEK_MON_TODAY"
+      - "DURING LAST_WEEK_SUN_SAT"
+      - "DURING LAST_WEEK_MON_SUN"
+    description: "Predefined GAQL DURING window on segments.date for the performance streams (e.g. `DURING LAST_30_DAYS`); for custom BETWEEN backfills, compose the config and edit the query"
   google_ads_api_url: { type: string, default: "https://googleads.googleapis.com", description: "Google Ads API root" }
   google_token_uri: { type: string, default: "https://oauth2.googleapis.com/token", description: "OAuth 2.0 token endpoint" }
 auth:
