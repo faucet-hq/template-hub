@@ -78,6 +78,11 @@ string. Ids are Shopify global ids (`gid://shopify/Order/…`).
   included**: a nested connection multiplies the requested cost by its page
   size (50 orders × 50 line items is over the 1,000-point limit), so they
   need bulk operations.
+- **Variant prices are in the store's default shop currency**:
+  `product_variants` selects scalar `price` and `compareAtPrice` (`price`
+  and `compare_at_price` after case conversion), with no currency column
+  and without Shopify Markets `contextualPricing` (unlike `orders`,
+  `customers` and `products`, which include `currencyCode` fields).
 
 ## Rate limits and throttling
 

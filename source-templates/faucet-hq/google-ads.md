@@ -67,11 +67,16 @@ Performance metrics: `impressions`, `clicks`, `cost_micros`, `interactions`,
 - **Performance streams re-read a rolling window.** `google_ads_date_filter`
   (default `DURING LAST_30_DAYS`, which excludes today —
   [date ranges](https://developers.google.com/google-ads/api/docs/query/date-ranges))
-  is re-read every run and upserted on the date + dimension key, because
-  conversions are credited back to the click's date for the length of the
-  conversion window (30 days by default, up to 90). With 90-day windows, pass
-  `BETWEEN '<90 days ago>' AND '<yesterday>'`; for a backfill pass any
-  `BETWEEN` range once. The window is stateless — no `state:` needed.
+  accepts Google Ads' predefined `DURING` windows (`TODAY`, `YESTERDAY`,
+  `LAST_7_DAYS`, `LAST_14_DAYS`, `LAST_30_DAYS`, `LAST_BUSINESS_WEEK`,
+  `THIS_MONTH`, `LAST_MONTH`, `THIS_WEEK_SUN_TODAY`, `THIS_WEEK_MON_TODAY`,
+  `LAST_WEEK_SUN_SAT`, `LAST_WEEK_MON_SUN`) and upserts on the date +
+  dimension key, because conversions are credited back to the click's date for
+  the length of the conversion window (30 days by default, up to 90). With
+  90-day windows or historical `BETWEEN 'YYYY-MM-DD' AND 'YYYY-MM-DD'`
+  backfills, compose a config once (`faucet hub compose`) and edit the
+  `segments.date` predicate in the generated queries. The window is stateless
+  — no `state:` needed.
 - **Entity streams are full refreshes** (GAQL has no change feed on these
   resources short of `change_status`). Removed entities stay in the results
   with `status = REMOVED`, so deletes are visible as a status.
@@ -90,8 +95,8 @@ the largest stream (can be hundreds of thousands of rows on big accounts).
 ## Tests
 
 - `tests/faucet-hq/google-ads/suite.yaml` — parameter-space suite (rolling
-  window and backfill range) plus a behavioral case flattening a
-  `GoogleAdsRow`.
+  windows, enum coverage, and free-text rejection) plus a behavioral case
+  flattening a `GoogleAdsRow`.
 - `tests/faucet-hq/google-ads/replay.yaml` — the refresh-token exchange,
   every stream's GAQL query, the documented headers, and two-page
   `pageToken` paging on `campaign_performance`.

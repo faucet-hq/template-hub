@@ -7,6 +7,7 @@ sink: sink-templates/faucet-hq/postgres.yaml
 suite:
   auto:
     required_omitted: true
+    enum_coverage: true
   cases:
     - name: rolling-window
       params:
@@ -17,7 +18,17 @@ suite:
         google_client_secret: client-secret
         google_refresh_token: refresh-token
         pg_url: postgres://suite@localhost:5432/suite
-    - name: backfill-range
+    - name: rolling-7-days
+      params:
+        google_ads_customer_id: "1234567890"
+        google_ads_login_customer_id: "9876543210"
+        google_ads_developer_token: dev-token
+        google_client_id: client-id
+        google_client_secret: client-secret
+        google_refresh_token: refresh-token
+        pg_url: postgres://suite@localhost:5432/suite
+        google_ads_date_filter: "DURING LAST_7_DAYS"
+    - name: rejects-free-text-date-filter
       params:
         google_ads_customer_id: "1234567890"
         google_ads_login_customer_id: "9876543210"
@@ -27,6 +38,7 @@ suite:
         google_refresh_token: refresh-token
         pg_url: postgres://suite@localhost:5432/suite
         google_ads_date_filter: "BETWEEN '2025-01-01' AND '2025-12-31'"
+      expect: { error: google_ads_date_filter }
   behavioral:
     - name: customer-row-shape
       row: customer
