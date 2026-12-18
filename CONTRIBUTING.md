@@ -142,24 +142,24 @@ per_stream:
 - `write_mode_aliases` declares a mode the destination satisfies by
   construction (a file rewritten every run *is* `overwrite`), never a keyed one.
 
-## Stars and trust signals
+## Template discussions and catalog metadata
 
 When several namespaces publish a template for the same system, `index.json`
 gives each entry a `trust` block so people can choose between them:
 
 | Field | Where it comes from |
 |---|---|
-| `stars` / `star_url` | accounts that reacted 👍, ❤️ or 🚀 on the template's discussion, opened automatically in the **Templates** category. Each account counts once; upvotes (↑) are not counted. |
+| `posts` / `discussion_url` | number of comments and replies, and the link to the template's discussion in the **Templates** category. |
 | `updated` / `stable_since` | dates of the newest and the stable version, from git history |
 | `compatible_sinks` | sink templates the source composes with in full |
 | `open_issues` | open issues labelled `template:<id>` (the label is created for you) |
 | `publisher` | how many templates the namespace publishes, and its GitHub account age |
 
-`scripts/stars.py` collects these into `stars.json` every hour and after each
-merge (`.github/workflows/stars.yml`), and `scripts/index.py` merges them into
+`scripts/discussions.py` refreshes the discussion data every hour and after each
+merge (`.github/workflows/discussions.yml`), and `scripts/index.py` merges them into
 `index.json`. You never edit either file by hand. To report a problem with a
-template, open an issue with its `template:<id>` label; to recommend one,
-react 👍, ❤️ or 🚀 to its discussion, here or from its page on the hub website.
+template, open an issue with its `template:<id>` label. Ask questions and
+share feedback in the template’s discussion on GitHub or the hub website.
 
 ## Tests
 

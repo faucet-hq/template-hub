@@ -136,15 +136,14 @@ Reference: [Template Hub cookbook](https://faucet-hq.github.io/faucet-stream/coo
   [CONTRIBUTING → Versions](CONTRIBUTING.md#versions) for fixing forward,
   rolling back, and retiring a version.
 
-## Stars and trust
+## Template discussions
 
-Each template has a discussion under **Discussions → Templates**. Reacting
-👍, ❤️ or 🚀 to it **stars** the template (each account counts once; upvotes are
-not counted). You can also vote from the template's page on the hub website. Stars, the last update, how long `stable` has held, open issues
-and the publisher's track record appear in `index.json` under `trust`, on the
-[hub page](https://faucet-hq.github.io/hub), and in
-`faucet hub list --sort stars|updated`. See
-[CONTRIBUTING → Stars and trust signals](CONTRIBUTING.md#stars-and-trust-signals).
+Each template has a discussion under **Discussions → Templates**. The
+[hub page](https://faucet-hq.github.io/hub) shows the number of posts, including
+comments and replies, and lets you join the discussion from a template page.
+The count appears in `index.json` under `trust` alongside version dates, open
+issues and publisher information. See
+[CONTRIBUTING → Template discussions and catalog metadata](CONTRIBUTING.md#template-discussions-and-catalog-metadata).
 
 ## Tests
 
@@ -168,9 +167,9 @@ tests/<owner>/<name>/suite.yaml       `faucet template test` suite for a templat
 tests/<owner>/<name>/replay.yaml      recorded API exchanges + expected/<stream>.jsonl (scripts/replay.py)
 examples/data/                        fixtures the example-csv template reads (runs offline)
 index.json                            generated: sources, sinks, matrix, commands, versions, stable, live_versions, trust, has_tests
-stars.json                            generated: stars, open issues, publisher ages (scripts/stars.py, hourly)
+discussions.json                      generated: post counts, open issues, publisher ages (hourly)
 scripts/index.py                      regenerates index.json (CI runs it on merge)
-scripts/stars.py                      opens each template's star discussion and collects trust signals
+scripts/discussions.py                opens each template's discussion and collects catalog metadata
 scripts/replay.py                     serves recorded exchanges and runs a template's streams against them
 ```
 

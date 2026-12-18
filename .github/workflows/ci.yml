@@ -132,7 +132,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: check
     runs-on: ubuntu-latest
-    # Shared with the Stars workflow: one writer of index.json at a time.
+    # Shared with the Template discussions workflow: one writer of index.json at a time.
     concurrency:
       group: index-writer
       cancel-in-progress: false
