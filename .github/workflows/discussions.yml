@@ -1,8 +1,8 @@
-name: Stars
+name: Template discussions
 
 # Trust signals for index.json (#685): opens a discussion for every template
-# that lacks one, counts the 👍/❤️/🚀 voters on it, open `template:<id>` issues and
-# publisher account ages into stars.json, and refreshes each entry's `trust`
+# that lacks one, counts posts, open `template:<id>` issues and
+# publisher account ages into discussions.json, and refreshes each entry's `trust`
 # block. Runs hourly, after every merge to main, and on demand.
 
 on:
@@ -25,8 +25,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  stars:
-    name: Collect stars and trust signals
+  discussions:
+    name: Collect discussion counts and trust signals
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
@@ -36,26 +36,27 @@ jobs:
       - name: Collect
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          STAR_CATEGORY: ${{ vars.STAR_CATEGORY || 'Templates' }}
-        run: python3 scripts/stars.py
+          DISCUSSION_CATEGORY: ${{ vars.DISCUSSION_CATEGORY || vars.STAR_CATEGORY || 'Templates' }}
+        run: python3 scripts/discussions.py
       - name: Refresh trust in index.json
         run: |
           pip3 install --quiet pyyaml
           python3 scripts/index.py index.json --trust-only
       - name: Commit
         run: |
-          if git diff --quiet -- stars.json index.json && git ls-files --error-unmatch stars.json >/dev/null 2>&1; then
+          git add discussions.json index.json
+          git rm --ignore-unmatch stars.json
+          if git diff --cached --quiet; then
             echo "no signal changed"; exit 0
           fi
           git config user.name "faucet-hub-bot"
           git config user.email "faucet-hub-bot@users.noreply.github.com"
-          git add stars.json index.json
-          git commit -m "chore: refresh template stars and trust signals"
+          git commit -m "chore: refresh template discussion counts and trust signals"
           git pull --rebase origin main
           git push
       - name: Purge the CDN copy
         # The hub website falls back to jsDelivr, which caches a branch for up to 12 hours.
         run: |
-          for f in index.json stars.json; do
+          for f in index.json; do
             curl -fsS --retry 3 "https://purge.jsdelivr.net/gh/faucet-hq/template-hub@main/$f" >/dev/null || echo "::warning::jsDelivr purge failed for $f"
           done

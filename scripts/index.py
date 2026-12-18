@@ -200,10 +200,10 @@ def _day(iso):
     return iso[:10] if isinstance(iso, str) and len(iso) >= 10 else None
 
 
-def apply_trust(index, stars):
+def apply_trust(index, discussions):
     """Attach each entry's `trust` block (#685) from its own history, the
-    matrix, and stars.json (scripts/stars.py). Pure: index in, index out."""
-    recorded = (stars or {}).get("templates", {})
+    matrix, and discussions.json (scripts/discussions.py). Pure: index in, index out."""
+    recorded = (discussions or {}).get("templates", {})
     entries = index.get("sources", []) + index.get("sinks", [])
     per_owner = {}
     for e in entries:
@@ -218,9 +218,11 @@ def apply_trust(index, stars):
             tid = e.get("id") or e.get("name")
             rec = recorded.get(tid, {})
             t = {}
-            for k in ("stars", "star_url", "open_issues"):
+            for k in ("posts", "discussion_url", "open_issues"):
                 if rec.get(k) is not None:
                     t[k] = rec[k]
+            if "discussion_url" not in t and rec.get("star_url"):
+                t["discussion_url"] = rec["star_url"]
             vs = e.get("versions") or []
             if vs:
                 t["updated"] = _day(vs[-1].get("date"))
@@ -244,7 +246,9 @@ def apply_trust(index, stars):
     return index
 
 
-def load_stars(path="stars.json"):
+def load_discussions(path=None):
+    if path is None:
+        path = "discussions.json" if os.path.isfile("discussions.json") else "stars.json"
     if not os.path.isfile(path):
         return {}
     with open(path) as f:
@@ -261,11 +265,11 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     target = args[0] if args else "index.json"
     if "--trust-only" in sys.argv:
-        # Refresh only the trust blocks of an existing index (the stars job):
+        # Refresh only the trust blocks of an existing index (the discussions job):
         # no faucet binary, no history walk.
         with open(target) as f:
             base = json.load(f)
-        write(apply_trust(base, load_stars()), target)
+        write(apply_trust(base, load_discussions()), target)
         print(f"refreshed trust in {target}")
         return
     base = json.loads(run("faucet", "hub", "matrix", "--hub", ".", "--format", "json"))
@@ -274,7 +278,7 @@ def main():
         for path, msg in errors:
             print(f"::error file={path}::{msg}")
         sys.exit(1)
-    apply_trust(base, load_stars())
+    apply_trust(base, load_discussions())
     base["commit"] = run("git", "rev-parse", "HEAD").strip()
     base["generated_by"] = "scripts/index.py"
     write(base, target)

@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
 """Collect the trust signals the index publishes for every template (#685).
 
-    python3 scripts/stars.py                 # live: GitHub GraphQL, writes stars.json
-    python3 scripts/stars.py --fixture F     # offline: read a recorded API snapshot
-    python3 scripts/stars.py --dry-run       # print, don't write, never create anything
+    python3 scripts/discussions.py                 # live: GitHub GraphQL, writes discussions.json
+    python3 scripts/discussions.py --fixture F     # offline: read a recorded API snapshot
+    python3 scripts/discussions.py --dry-run       # print, don't write, never create anything
 
-A star is an account that reacted 👍, ❤️ or 🚀 on the template's discussion
-(the website's giscus widget casts reactions); each account counts once however
-many of the three it uses, and upvotes (↑) are not counted. Each template gets one
-discussion (opened by this script, marked with `<!-- faucet-template: <id> -->`
-so the link survives title edits). Alongside stars this records open issues
-labelled `template:<id>` and each publisher's GitHub account age.
-
-The output, stars.json, is merged into index.json by scripts/index.py.
+Each template gets one discussion marked with `<!-- faucet-template: <id> -->`.
+Posts count comments and replies in that discussion. Open issues labelled
+`template:<id>` and publisher account ages are also recorded. The output,
+discussions.json, is merged into index.json by scripts/index.py.
 Needs GITHUB_TOKEN with discussions:write and issues:write (the workflow's).
 """
 
@@ -27,14 +23,13 @@ import urllib.parse
 import urllib.request
 
 REPO_OWNER, REPO_NAME = os.environ.get("GITHUB_REPOSITORY", "faucet-hq/template-hub").split("/", 1)
-CATEGORY = os.environ.get("STAR_CATEGORY", "Templates")
+CATEGORY = os.environ.get("DISCUSSION_CATEGORY", os.environ.get("STAR_CATEGORY", "Templates"))
 MARKER = re.compile(r"<!--\s*faucet-template:\s*([A-Za-z0-9_./-]+)\s*-->")
 LABEL_PREFIX = "template:"
-STAR_REACTIONS = {"THUMBS_UP", "HEART", "ROCKET"}
 LABEL_MAX = 50  # GitHub's label-name limit
 
 
-# ── pure logic (unit-tested in scripts/test_stars.py) ───────────────────────
+# ── pure logic (unit-tested in scripts/test_discussions.py) ───────────────────────
 
 
 def marker_id(body):
@@ -45,21 +40,6 @@ def marker_id(body):
 def days_between(earlier_iso, now):
     t = dt.datetime.fromisoformat(earlier_iso.replace("Z", "+00:00"))
     return (now - t).days
-
-
-def stars_from(discussion):
-    """A template's stars are the accounts that reacted 👍, ❤️ or 🚀 on its
-    discussion, each counted once; the bot that opens the thread does not react."""
-    return max(0, discussion.get("voters") or 0)
-
-
-def voters_from(reactions):
-    """Distinct accounts behind the star reactions in a list of reaction nodes."""
-    return len({
-        (r.get("user") or {}).get("login")
-        for r in reactions or []
-        if r.get("content") in STAR_REACTIONS and (r.get("user") or {}).get("login")
-    })
 
 
 def namespace(template_id):
@@ -80,8 +60,6 @@ def discussion_body(entry, kind):
     tid = entry["id"]
     return (
         f"**{tid}**: {entry.get('description') or 'a ' + kind + ' template'}\n\n"
-        f"React 👍, ❤️ or 🚀 to this discussion to star the template. Stars help people choose between "
-        f"templates for the same system, and appear on the hub page and in `faucet hub list`.\n\n"
         f"Questions and feedback welcome below. Bugs: open an issue labelled `{LABEL_PREFIX}{tid}`.\n\n"
         f"Source: [`{entry.get('file', '')}`](../blob/main/{entry.get('file', '')})\n\n"
         f"<!-- faucet-template: {tid} -->\n"
@@ -89,10 +67,10 @@ def discussion_body(entry, kind):
 
 
 def collect(index, snapshot, now):
-    """Build stars.json from index.json + an API snapshot (live or recorded).
+    """Build discussions.json from index.json + an API snapshot (live or recorded).
 
     snapshot = {
-      "discussions": {id: {"url": str, "voters": int}},
+      "discussions": {id: {"url": str, "posts": int}},
       "open_issues": {id: int},
       "accounts": {login: createdAt},
     }
@@ -107,8 +85,9 @@ def collect(index, snapshot, now):
             ns = namespace(tid)
             rec = {}
             if d:
-                rec["stars"] = stars_from(d)
-                rec["star_url"] = d.get("url")
+                if d.get("posts") is not None:
+                    rec["posts"] = d["posts"]
+                rec["discussion_url"] = d.get("url")
             if tid in snapshot.get("open_issues", {}):
                 rec["open_issues"] = snapshot["open_issues"][tid]
             created = snapshot.get("accounts", {}).get(ns) if ns else None
@@ -166,20 +145,30 @@ def repo_meta():
         sys.exit(f"Discussions are disabled on {REPO_OWNER}/{REPO_NAME}")
     cats = {c["name"]: c["id"] for c in d["discussionCategories"]["nodes"]}
     if CATEGORY not in cats:
-        print(f"::warning::no '{CATEGORY}' discussion category, so no star threads are opened. "
+        print(f"::warning::no '{CATEGORY}' discussion category, so no template discussions are opened. "
               f"Create '{CATEGORY}' (Announcement format) under the repository's Discussions → categories.")
     return d["id"], cats.get(CATEGORY)
 
 
 def all_discussions():
-    """{template id: {id, url, body, voters}} for every marked discussion."""
+    """{template id: {id, url, body, posts}} for every marked discussion."""
     found, after = {}, None
     while True:
         d = gql(
-            """query($o:String!,$n:String!,$a:String){repository(owner:$o,name:$n){
-                 discussions(first:50,after:$a){pageInfo{hasNextPage endCursor}
-                   nodes{id url title body
-                     reactions(first:100){pageInfo{hasNextPage endCursor} nodes{content user{login}}}}}}}""",
+            """query($o: String!, $n: String!, $a: String) {
+              repository(owner: $o, name: $n) {
+                discussions(first: 50, after: $a) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes {
+                    id url title body
+                    comments(first: 25) {
+                      pageInfo { hasNextPage endCursor }
+                      nodes { id replies { totalCount } }
+                    }
+                  }
+                }
+              }
+            }""",
             o=REPO_OWNER, n=REPO_NAME, a=after,
         )["repository"]["discussions"]
         for node in d["nodes"]:
@@ -190,25 +179,34 @@ def all_discussions():
                     "url": node["url"],
                     "title": node["title"],
                     "body": node["body"],
-                    "voters": voters_from(all_reactions(node)),
+                    "posts": count_posts(node),
                 }
         if not d["pageInfo"]["hasNextPage"]:
             return found
         after = d["pageInfo"]["endCursor"]
 
 
-def all_reactions(node):
-    """The discussion's reaction nodes, paging past the first 100 when needed."""
-    page = node["reactions"]
-    out = list(page["nodes"])
-    while page["pageInfo"]["hasNextPage"]:
+def count_posts(node):
+    page = node["comments"]
+    comments = {}
+    while True:
+        for comment in page["nodes"]:
+            comments[comment["id"]] = 1 + comment["replies"]["totalCount"]
+        if not page["pageInfo"]["hasNextPage"]:
+            return sum(comments.values())
         page = gql(
-            """query($id:ID!,$a:String){node(id:$id){... on Discussion{
-                 reactions(first:100,after:$a){pageInfo{hasNextPage endCursor} nodes{content user{login}}}}}}""",
+            """query($id: ID!, $a: String) {
+              node(id: $id) {
+                ... on Discussion {
+                  comments(first: 100, after: $a) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes { id replies { totalCount } }
+                  }
+                }
+              }
+            }""",
             id=node["id"], a=page["pageInfo"]["endCursor"],
-        )["node"]["reactions"]
-        out.extend(page["nodes"])
-    return out
+        )["node"]["comments"]
 
 
 def create_discussion(repo_id, category_id, entry, kind):
@@ -217,7 +215,7 @@ def create_discussion(repo_id, category_id, entry, kind):
              repositoryId:$r,categoryId:$c,title:$t,body:$b}){discussion{url}}}""",
         r=repo_id, c=category_id, t=discussion_title(entry), b=discussion_body(entry, kind),
     )
-    return {"url": d["createDiscussion"]["discussion"]["url"], "voters": 0}
+    return {"url": d["createDiscussion"]["discussion"]["url"], "posts": 0}
 
 
 def update_discussion(discussion_id, title, body):
@@ -289,7 +287,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixture", help="recorded API snapshot (JSON) instead of live GitHub")
     ap.add_argument("--index", default="index.json")
-    ap.add_argument("--out", default="stars.json")
+    ap.add_argument("--out", default="discussions.json")
     ap.add_argument("--now", help="ISO timestamp to evaluate account ages against (tests)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
