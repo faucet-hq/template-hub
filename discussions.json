@@ -3,98 +3,98 @@
     "faucet-hq/bigquery": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/3",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 3
     },
     "faucet-hq/example-csv": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/1",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 3
     },
     "faucet-hq/example-rest-api": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/2",
       "open_issues": 0,
-      "posts": 1,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 3
     },
     "faucet-hq/github": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/12",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     },
     "faucet-hq/google-ads": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/13",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     },
     "faucet-hq/google-analytics-4": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/14",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     },
     "faucet-hq/hubspot": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/15",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     },
     "faucet-hq/jira": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/16",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     },
     "faucet-hq/jsonl": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/4",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 3
     },
     "faucet-hq/meta-ads": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/17",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     },
     "faucet-hq/postgres": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/5",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 3
     },
     "faucet-hq/salesforce": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/18",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     },
     "faucet-hq/shopify": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/19",
       "open_issues": 0,
-      "posts": 3,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     },
     "faucet-hq/sqlite": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/6",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 3
     },
     "faucet-hq/stripe": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/20",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     },
     "faucet-hq/zendesk": {
       "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/21",
       "open_issues": 0,
-      "posts": 0,
-      "publisher_account_age_days": 138
+      "publisher_account_age_days": 138,
+      "upvotes": 1
     }
   }
 }

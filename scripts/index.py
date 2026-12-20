@@ -218,11 +218,13 @@ def apply_trust(index, discussions):
             tid = e.get("id") or e.get("name")
             rec = recorded.get(tid, {})
             t = {}
-            for k in ("posts", "discussion_url", "open_issues"):
-                if rec.get(k) is not None:
-                    t[k] = rec[k]
-            if "discussion_url" not in t and rec.get("star_url"):
-                t["discussion_url"] = rec["star_url"]
+            if rec.get("upvotes") is not None:
+                t["stars"] = rec["upvotes"]
+            url = rec.get("discussion_url") or rec.get("star_url")
+            if url:
+                t["star_url"] = url
+            if rec.get("open_issues") is not None:
+                t["open_issues"] = rec["open_issues"]
             vs = e.get("versions") or []
             if vs:
                 t["updated"] = _day(vs[-1].get("date"))

@@ -139,8 +139,8 @@ Reference: [Template Hub cookbook](https://faucet-hq.github.io/faucet-stream/coo
 ## Template discussions
 
 Each template has a discussion under **Discussions → Templates**. The
-[hub page](https://faucet-hq.github.io/hub) shows the number of posts, including
-comments and replies, and lets you join the discussion from a template page.
+[hub page](https://faucet-hq.github.io/hub) shows each template's stars.
+Every GitHub upvote on the template's discussion counts as one star.
 The count appears in `index.json` under `trust` alongside version dates, open
 issues and publisher information. See
 [CONTRIBUTING → Template discussions and catalog metadata](CONTRIBUTING.md#template-discussions-and-catalog-metadata).
@@ -167,7 +167,7 @@ tests/<owner>/<name>/suite.yaml       `faucet template test` suite for a templat
 tests/<owner>/<name>/replay.yaml      recorded API exchanges + expected/<stream>.jsonl (scripts/replay.py)
 examples/data/                        fixtures the example-csv template reads (runs offline)
 index.json                            generated: sources, sinks, matrix, commands, versions, stable, live_versions, trust, has_tests
-discussions.json                      generated: post counts, open issues, publisher ages (hourly)
+discussions.json                      generated: discussion upvotes, open issues, publisher ages (hourly)
 scripts/index.py                      regenerates index.json (CI runs it on merge)
 scripts/discussions.py                opens each template's discussion and collects catalog metadata
 scripts/replay.py                     serves recorded exchanges and runs a template's streams against them

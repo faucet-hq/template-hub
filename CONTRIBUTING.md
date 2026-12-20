@@ -149,7 +149,7 @@ gives each entry a `trust` block so people can choose between them:
 
 | Field | Where it comes from |
 |---|---|
-| `posts` / `discussion_url` | number of comments and replies, and the link to the template's discussion in the **Templates** category. |
+| `stars` / `star_url` | GitHub discussion upvotes and the link to the template's discussion in the **Templates** category. |
 | `updated` / `stable_since` | dates of the newest and the stable version, from git history |
 | `compatible_sinks` | sink templates the source composes with in full |
 | `open_issues` | open issues labelled `template:<id>` (the label is created for you) |

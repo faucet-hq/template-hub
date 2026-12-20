@@ -2385,14 +2385,14 @@
       ],
       "test_cases": 0,
       "trust": {
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/3",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-24",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/3",
+        "stars": 3,
         "updated": "2026-09-24"
       },
       "versions": [
@@ -2443,14 +2443,14 @@
       ],
       "test_cases": 0,
       "trust": {
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/4",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-24",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/4",
+        "stars": 3,
         "updated": "2026-09-24"
       },
       "versions": [
@@ -2505,14 +2505,14 @@
       ],
       "test_cases": 0,
       "trust": {
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/5",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-24",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/5",
+        "stars": 3,
         "updated": "2026-09-24"
       },
       "versions": [
@@ -2563,14 +2563,14 @@
       ],
       "test_cases": 0,
       "trust": {
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/6",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-24",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/6",
+        "stars": 3,
         "updated": "2026-09-24"
       },
       "versions": [
@@ -2648,14 +2648,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/1",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-24",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/1",
+        "stars": 3,
         "updated": "2026-09-24"
       },
       "versions": [
@@ -2733,14 +2733,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/2",
         "open_issues": 0,
-        "posts": 1,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-24",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/2",
+        "stars": 3,
         "updated": "2026-09-24"
       },
       "versions": [
@@ -2909,14 +2909,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/12",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-28",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/12",
+        "stars": 1,
         "updated": "2026-09-28"
       },
       "versions": [
@@ -3161,14 +3161,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/13",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-12-11",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/13",
+        "stars": 1,
         "updated": "2026-12-11"
       },
       "versions": [
@@ -3378,14 +3378,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/14",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-10-11",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/14",
+        "stars": 1,
         "updated": "2026-10-11"
       },
       "versions": [
@@ -3585,14 +3585,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/15",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-28",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/15",
+        "stars": 1,
         "updated": "2026-09-28"
       },
       "versions": [
@@ -3745,14 +3745,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/16",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-28",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/16",
+        "stars": 1,
         "updated": "2026-09-28"
       },
       "versions": [
@@ -3946,14 +3946,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/17",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-28",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/17",
+        "stars": 1,
         "updated": "2026-09-28"
       },
       "versions": [
@@ -4147,14 +4147,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/18",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-28",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/18",
+        "stars": 1,
         "updated": "2026-09-28"
       },
       "versions": [
@@ -4303,14 +4303,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/19",
         "open_issues": 0,
-        "posts": 3,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-28",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/19",
+        "stars": 1,
         "updated": "2026-09-28"
       },
       "versions": [
@@ -4515,14 +4515,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/20",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-28",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/20",
+        "stars": 1,
         "updated": "2026-09-28"
       },
       "versions": [
@@ -4672,14 +4672,14 @@
       "test_cases": 0,
       "trust": {
         "compatible_sinks": 4,
-        "discussion_url": "https://github.com/faucet-hq/template-hub/discussions/21",
         "open_issues": 0,
-        "posts": 0,
         "publisher": {
           "account_age_days": 138,
           "templates": 16
         },
         "stable_since": "2026-09-28",
+        "star_url": "https://github.com/faucet-hq/template-hub/discussions/21",
+        "stars": 1,
         "updated": "2026-09-28"
       },
       "versions": [

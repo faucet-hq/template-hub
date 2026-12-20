@@ -6,7 +6,7 @@
     python3 scripts/discussions.py --dry-run       # print, don't write, never create anything
 
 Each template gets one discussion marked with `<!-- faucet-template: <id> -->`.
-Posts count comments and replies in that discussion. Open issues labelled
+Stars count upvotes on that discussion. Open issues labelled
 `template:<id>` and publisher account ages are also recorded. The output,
 discussions.json, is merged into index.json by scripts/index.py.
 Needs GITHUB_TOKEN with discussions:write and issues:write (the workflow's).
@@ -60,6 +60,7 @@ def discussion_body(entry, kind):
     tid = entry["id"]
     return (
         f"**{tid}**: {entry.get('description') or 'a ' + kind + ' template'}\n\n"
+        f"Upvote this discussion to star the template. Stars appear in the Template Hub and in `faucet hub list`.\n\n"
         f"Questions and feedback welcome below. Bugs: open an issue labelled `{LABEL_PREFIX}{tid}`.\n\n"
         f"Source: [`{entry.get('file', '')}`](../blob/main/{entry.get('file', '')})\n\n"
         f"<!-- faucet-template: {tid} -->\n"
@@ -70,7 +71,7 @@ def collect(index, snapshot, now):
     """Build discussions.json from index.json + an API snapshot (live or recorded).
 
     snapshot = {
-      "discussions": {id: {"url": str, "posts": int}},
+      "discussions": {id: {"url": str, "upvotes": int}},
       "open_issues": {id: int},
       "accounts": {login: createdAt},
     }
@@ -85,8 +86,8 @@ def collect(index, snapshot, now):
             ns = namespace(tid)
             rec = {}
             if d:
-                if d.get("posts") is not None:
-                    rec["posts"] = d["posts"]
+                if d.get("upvotes") is not None:
+                    rec["upvotes"] = d["upvotes"]
                 rec["discussion_url"] = d.get("url")
             if tid in snapshot.get("open_issues", {}):
                 rec["open_issues"] = snapshot["open_issues"][tid]
@@ -151,7 +152,7 @@ def repo_meta():
 
 
 def all_discussions():
-    """{template id: {id, url, body, posts}} for every marked discussion."""
+    """{template id: {id, url, body, upvotes}} for every marked discussion."""
     found, after = {}, None
     while True:
         d = gql(
@@ -159,13 +160,7 @@ def all_discussions():
               repository(owner: $o, name: $n) {
                 discussions(first: 50, after: $a) {
                   pageInfo { hasNextPage endCursor }
-                  nodes {
-                    id url title body
-                    comments(first: 25) {
-                      pageInfo { hasNextPage endCursor }
-                      nodes { id replies { totalCount } }
-                    }
-                  }
+                  nodes { id url title body upvoteCount }
                 }
               }
             }""",
@@ -179,43 +174,21 @@ def all_discussions():
                     "url": node["url"],
                     "title": node["title"],
                     "body": node["body"],
-                    "posts": count_posts(node),
+                    "upvotes": node["upvoteCount"],
                 }
         if not d["pageInfo"]["hasNextPage"]:
             return found
         after = d["pageInfo"]["endCursor"]
 
 
-def count_posts(node):
-    page = node["comments"]
-    comments = {}
-    while True:
-        for comment in page["nodes"]:
-            comments[comment["id"]] = 1 + comment["replies"]["totalCount"]
-        if not page["pageInfo"]["hasNextPage"]:
-            return sum(comments.values())
-        page = gql(
-            """query($id: ID!, $a: String) {
-              node(id: $id) {
-                ... on Discussion {
-                  comments(first: 100, after: $a) {
-                    pageInfo { hasNextPage endCursor }
-                    nodes { id replies { totalCount } }
-                  }
-                }
-              }
-            }""",
-            id=node["id"], a=page["pageInfo"]["endCursor"],
-        )["node"]["comments"]
-
-
 def create_discussion(repo_id, category_id, entry, kind):
     d = gql(
         """mutation($r:ID!,$c:ID!,$t:String!,$b:String!){createDiscussion(input:{
-             repositoryId:$r,categoryId:$c,title:$t,body:$b}){discussion{url}}}""",
+             repositoryId:$r,categoryId:$c,title:$t,body:$b}){discussion{url upvoteCount}}}""",
         r=repo_id, c=category_id, t=discussion_title(entry), b=discussion_body(entry, kind),
     )
-    return {"url": d["createDiscussion"]["discussion"]["url"], "posts": 0}
+    discussion = d["createDiscussion"]["discussion"]
+    return {"url": discussion["url"], "upvotes": discussion["upvoteCount"]}
 
 
 def update_discussion(discussion_id, title, body):

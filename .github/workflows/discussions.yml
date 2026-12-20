@@ -1,7 +1,7 @@
 name: Template discussions
 
 # Trust signals for index.json (#685): opens a discussion for every template
-# that lacks one, counts posts, open `template:<id>` issues and
+# that lacks one, counts discussion upvotes, open `template:<id>` issues and
 # publisher account ages into discussions.json, and refreshes each entry's `trust`
 # block. Runs hourly, after every merge to main, and on demand.
 

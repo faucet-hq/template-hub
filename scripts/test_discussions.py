@@ -37,8 +37,8 @@ INDEX = {
 
 SNAPSHOT = {
     "discussions": {
-        "faucet-hq/example-csv": {"url": "https://github.com/x/discussions/1", "posts": 3},
-        "octo/netsuite": {"url": "https://github.com/x/discussions/2", "posts": 0},
+        "faucet-hq/example-csv": {"url": "https://github.com/x/discussions/1", "upvotes": 3},
+        "octo/netsuite": {"url": "https://github.com/x/discussions/2", "upvotes": 0},
     },
     "open_issues": {"faucet-hq/example-csv": 2},
     "accounts": {"faucet-hq": "2024-09-24T00:00:00Z", "octo": OLD},
@@ -52,20 +52,18 @@ class Pure(unittest.TestCase):
         self.assertIsNone(discussions.marker_id("no marker"))
         self.assertIsNone(discussions.marker_id(None))
 
-    def test_post_count_includes_replies_on_every_page(self):
-        first = {"nodes": [{"id": "a", "replies": {"totalCount": 2}}],
-                 "pageInfo": {"hasNextPage": True, "endCursor": "next"}}
-        second = {"nodes": [{"id": "a", "replies": {"totalCount": 2}},
-                            {"id": "b", "replies": {"totalCount": 1}}],
-                  "pageInfo": {"hasNextPage": False}}
-        with patch.object(discussions, "gql", return_value={"node": {"comments": second}}) as gql:
-            self.assertEqual(discussions.count_posts({"id": "thread", "comments": first}), 5)
-        self.assertEqual(gql.call_args.kwargs, {"id": "thread", "a": "next"})
-
-    def test_upvotes_and_reactions_do_not_count_as_posts(self):
-        node = {"comments": {"nodes": [], "pageInfo": {"hasNextPage": False}},
-                "upvoteCount": 10, "reactions": {"totalCount": 20}}
-        self.assertEqual(discussions.count_posts(node), 0)
+    def test_discussion_upvotes_exclude_comments_and_reactions(self):
+        node = {"id": "thread", "url": "https://github.com/x/discussions/1",
+                "title": "faucet-hq/example-csv", "body": "<!-- faucet-template: faucet-hq/example-csv -->",
+                "upvoteCount": 10, "comments": {"totalCount": 40}, "reactions": {"totalCount": 20}}
+        api = {"repository": {"discussions": {"nodes": [node], "pageInfo": {"hasNextPage": False}}}}
+        with patch.object(discussions, "gql", return_value=api) as gql:
+            measured = discussions.all_discussions()
+        self.assertEqual(measured["faucet-hq/example-csv"]["upvotes"], 10)
+        query = gql.call_args.args[0]
+        self.assertIn("upvoteCount", query)
+        self.assertNotIn("comments(", query)
+        self.assertNotIn("reactions(", query)
 
     def test_labels_respect_githubs_length_limit(self):
         self.assertEqual(discussions.label_for("acme/hr"), "template:acme/hr")
@@ -79,6 +77,7 @@ class Pure(unittest.TestCase):
     def test_discussion_body_carries_the_marker(self):
         body = discussions.discussion_body(INDEX["sources"][0], "source")
         self.assertEqual(discussions.marker_id(body), "faucet-hq/example-csv")
+        self.assertIn("Upvote this discussion to star the template", body)
         self.assertIn("Questions and feedback welcome below", body)
         self.assertNotIn("👍", body)
         self.assertIn("template:faucet-hq/example-csv", body)
@@ -89,10 +88,10 @@ class Pure(unittest.TestCase):
         t = out["templates"]
         self.assertEqual(set(out), {"templates"})
         self.assertEqual(t["faucet-hq/example-csv"],
-                         {"posts": 3, "discussion_url": "https://github.com/x/discussions/1",
+                         {"upvotes": 3, "discussion_url": "https://github.com/x/discussions/1",
                           "open_issues": 2, "publisher_account_age_days": 730})
-        self.assertEqual(t["octo/netsuite"]["posts"], 0)
-        self.assertNotIn("posts", t["faucet-hq/jsonl"])  # no discussion yet
+        self.assertEqual(t["octo/netsuite"]["upvotes"], 0)
+        self.assertNotIn("upvotes", t["faucet-hq/jsonl"])  # no discussion yet
         self.assertEqual(t["faucet-hq/jsonl"]["publisher_account_age_days"], 730)
 
 
@@ -102,7 +101,7 @@ class TrustMerge(unittest.TestCase):
         s = discussions.collect(INDEX, SNAPSHOT, NOW)
         index.apply_trust(idx, s)
         csv = idx["sources"][0]["trust"]
-        self.assertEqual(csv["posts"], 3)
+        self.assertEqual(csv["stars"], 3)
         self.assertEqual(csv["updated"], "2026-09-10")
         self.assertEqual(csv["stable_since"], "2026-09-01")
         self.assertEqual(csv["compatible_sinks"], 1)
@@ -113,12 +112,12 @@ class TrustMerge(unittest.TestCase):
         self.assertNotIn("updated", ns)
         self.assertNotIn("compatible_sinks", idx["sinks"][0]["trust"])
 
-    def test_legacy_stats_keep_the_link_without_reporting_stars_as_posts(self):
+    def test_legacy_stats_keep_the_link_without_counting_reactions_or_posts(self):
         idx = json.loads(json.dumps(INDEX))
         url = "https://github.com/x/discussions/1"
-        index.apply_trust(idx, {"templates": {"faucet-hq/example-csv": {"stars": 35, "star_url": url}}})
+        index.apply_trust(idx, {"templates": {"faucet-hq/example-csv": {"stars": 35, "posts": 12, "star_url": url}}})
         trust = idx["sources"][0]["trust"]
-        self.assertEqual(trust["discussion_url"], url)
+        self.assertEqual(trust["star_url"], url)
         self.assertNotIn("posts", trust)
         self.assertNotIn("stars", trust)
 
